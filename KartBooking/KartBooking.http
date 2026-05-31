@@ -1,0 +1,157 @@
+@KartBooking_HostAddress = http://localhost:5054
+
+### ============================================================================
+### 1) Клиенты (Customers)
+### ============================================================================
+
+### 1.1 Получить всех клиентов
+GET {{KartBooking_HostAddress}}/api/customers
+Accept: application/json
+
+### 1.2 Получить клиента по ID (замените {id} на реальный GUID)
+GET {{KartBooking_HostAddress}}/api/customers/3fa85f64-5717-4562-b3fc-2c963f66afa6
+Accept: application/json
+
+### 1.3 Создать нового клиента
+POST {{KartBooking_HostAddress}}/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Иван",
+  "lastName": "Петров",
+  "email": "ivan.petrov@example.com",
+  "birthDate": "1990-05-15"
+}
+
+### 1.4 Полностью обновить клиента (PUT)
+PUT {{KartBooking_HostAddress}}/api/customers/3fa85f64-5717-4562-b3fc-2c963f66afa6
+Content-Type: application/json
+
+{
+  "firstName": "Иван",
+  "lastName": "Сидоров",
+  "email": "ivan.sidorov@example.com",
+  "birthDate": "1990-05-15"
+}
+
+### 1.5 Частично обновить клиента (PATCH)
+PATCH {{KartBooking_HostAddress}}/api/customers/3fa85f64-5717-4562-b3fc-2c963f66afa6
+Content-Type: application/json
+
+{
+  "lastName": "Кузнецов"
+}
+
+### 1.6 Удалить клиента
+DELETE {{KartBooking_HostAddress}}/api/customers/3fa85f64-5717-4562-b3fc-2c963f66afa6
+
+### ============================================================================
+### 2) Треки (Tracks)
+### ============================================================================
+
+### 2.1 Получить все треки
+GET {{KartBooking_HostAddress}}/api/tracks
+Accept: application/json
+
+### 2.2 Получить трек по ID
+GET {{KartBooking_HostAddress}}/api/tracks/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+Accept: application/json
+
+### 2.3 Получить карты, принадлежащие треку
+GET {{KartBooking_HostAddress}}/api/tracks/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d/karts
+Accept: application/json
+
+### ============================================================================
+### 3) Карты (Karts)
+### ============================================================================
+
+### 3.1 Получить все карты
+GET {{KartBooking_HostAddress}}/api/karts
+Accept: application/json
+
+### 3.2 Получить карт по ID
+GET {{KartBooking_HostAddress}}/api/karts/5e6f7a8b-9c0d-1e2f-3a4b-5c6d7e8f9a0b
+Accept: application/json
+
+### ============================================================================
+### 4) Бронирования (Bookings)
+### ============================================================================
+
+### 4.1 Получить все бронирования (с фильтрацией)
+GET {{KartBooking_HostAddress}}/api/bookings
+Accept: application/json
+
+### 4.1.1 Фильтр по треку
+GET {{KartBooking_HostAddress}}/api/bookings?trackId=1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+Accept: application/json
+
+### 4.1.2 Фильтр по дате
+GET {{KartBooking_HostAddress}}/api/bookings?date=2025-06-15
+Accept: application/json
+
+### 4.1.3 Фильтр по временному слоту
+GET {{KartBooking_HostAddress}}/api/bookings?timeSlot=14:30:00
+Accept: application/json
+
+### 4.2 Получить бронирование по ID
+GET {{KartBooking_HostAddress}}/api/bookings/7f8a9b0c-1d2e-3f4a-5b6c-7d8e9f0a1b2c
+Accept: application/json
+
+### 4.3 Создать новое бронирование
+POST {{KartBooking_HostAddress}}/api/bookings
+Content-Type: application/json
+
+{
+  "customerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "trackId": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+  "kartId": "5e6f7a8b-9c0d-1e2f-3a4b-5c6d7e8f9a0b",
+  "date": "2025-06-20",
+  "timeSlot": "15:00:00"
+}
+
+### 4.4 Полностью обновить бронирование (PUT)
+PUT {{KartBooking_HostAddress}}/api/bookings/7f8a9b0c-1d2e-3f4a-5b6c-7d8e9f0a1b2c
+Content-Type: application/json
+
+{
+  "customerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "trackId": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+  "kartId": "9c0d1e2f-3a4b-5c6d-7e8f-9a0b1c2d3e4f",
+  "date": "2025-06-21",
+  "timeSlot": "16:00:00"
+}
+
+### 4.5 Частично обновить бронирование (PATCH)
+PATCH {{KartBooking_HostAddress}}/api/bookings/7f8a9b0c-1d2e-3f4a-5b6c-7d8e9f0a1b2c
+Content-Type: application/json
+
+{
+  "timeSlot": "17:00:00",
+  "kartId": "9c0d1e2f-3a4b-5c6d-7e8f-9a0b1c2d3e4f"
+}
+
+### 4.6 Отменить бронирование
+PATCH {{KartBooking_HostAddress}}/api/bookings/cancel/7f8a9b0c-1d2e-3f4a-5b6c-7d8e9f0a1b2c
+
+### 4.7 Удалить бронирование
+DELETE {{KartBooking_HostAddress}}/api/bookings/7f8a9b0c-1d2e-3f4a-5b6c-7d8e9f0a1b2c
+
+### ============================================================================
+### 5) Поиски бронирований (Search endpoints)
+### ============================================================================
+
+### 5.1 Поиск по клиенту
+GET {{KartBooking_HostAddress}}/api/bookings/search/by-customer/3fa85f64-5717-4562-b3fc-2c963f66afa6
+Accept: application/json
+
+### 5.2 Поиск по треку
+GET {{KartBooking_HostAddress}}/api/bookings/search/by-track/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+Accept: application/json
+
+### 5.3 Поиск по дате
+GET {{KartBooking_HostAddress}}/api/bookings/search/by-date/2025-06-20
+Accept: application/json
+
+### 5.4 Поиск по статусу (Booked / Canceled)
+GET {{KartBooking_HostAddress}}/api/bookings/search/by-status/Booked
+Accept: application/json

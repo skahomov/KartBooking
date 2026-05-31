@@ -1,0 +1,25 @@
+[
+{
+  "id": "00000000-0000-0000-0000-000000000001",
+  "firstName": "Александр",
+  "lastName": "Колесниченко",
+  "email": "skahomov@yandex.ru",
+  "birthDate": "2005-01-29"
+}
+,
+{
+  "id": "00000000-0000-0000-0000-000000000002",
+  "firstName": "Лев",
+  "lastName": "Толстых",
+  "email": "mistertvstr@gmail.com",
+  "birthDate": "1997-09-01"
+}
+,
+{
+  "id": "00000000-0000-0000-0000-000000000003",
+  "firstName": "Кен",
+  "lastName": "Блок",
+  "email": "dolbolud@mail.ru",
+  "birthDate": "2000-05-12"
+}
+]
